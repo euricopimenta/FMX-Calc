@@ -1,0 +1,126 @@
+inherited frmCalculator_Windows: TfrmCalculator_Windows
+  BorderStyle = Single
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  inherited pnlMain: TPanel
+    inherited rectDisplay: TRectangle
+      inherited rectDisplay_Result: TRectangle
+        inherited lblDisplayResult: TLabel
+          TextSettings.Font.StyleExt = {00060000000000000004000000}
+        end
+      end
+      inherited lblCounting: TLabel
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+      end
+    end
+    inherited Rectangle1: TRectangle
+      inherited btnClear: TRectangle
+        inherited lblClear: TLabel
+          TextSettings.Font.StyleExt = {00060000000000000004000000}
+        end
+      end
+      inherited btnDivision: TRectangle
+        inherited lblDivision: TLabel
+          TextSettings.Font.StyleExt = {00060000000000000004000000}
+        end
+      end
+      inherited btnPercent: TRectangle
+        inherited lblPercent: TLabel
+          TextSettings.Font.StyleExt = {00060000000000000004000000}
+        end
+      end
+      inherited btnMultiply: TRectangle
+        inherited lblMultiply: TLabel
+          TextSettings.Font.StyleExt = {00060000000000000004000000}
+        end
+      end
+      inherited btnNum7: TRectangle
+        Fill.Color = xFFEBEAEA
+        inherited lblNum7: TLabel
+          TextSettings.Font.StyleExt = {00060000000000000004000000}
+        end
+      end
+      inherited btnNum9: TRectangle
+        Fill.Color = xFFEBEAEA
+        inherited lblNum9: TLabel
+          TextSettings.Font.StyleExt = {00060000000000000004000000}
+        end
+      end
+      inherited btnNum8: TRectangle
+        Fill.Color = xFFEBEAEA
+        inherited lblNum8: TLabel
+          TextSettings.Font.StyleExt = {00060000000000000004000000}
+        end
+      end
+      inherited btnMinus: TRectangle
+        inherited lblMinus: TLabel
+          TextSettings.Font.StyleExt = {00060000000000000004000000}
+        end
+      end
+      inherited btnNum4: TRectangle
+        Fill.Color = xFFEBEAEA
+        inherited lblNum4: TLabel
+          TextSettings.Font.StyleExt = {00060000000000000004000000}
+        end
+      end
+      inherited btnNum6: TRectangle
+        Fill.Color = xFFEBEAEA
+        inherited lblNum6: TLabel
+          TextSettings.Font.StyleExt = {00060000000000000004000000}
+        end
+      end
+      inherited btnNum5: TRectangle
+        Fill.Color = xFFEBEAEA
+        inherited lblNum5: TLabel
+          TextSettings.Font.StyleExt = {00060000000000000004000000}
+        end
+      end
+      inherited btnPlus: TRectangle
+        inherited lblPlus: TLabel
+          TextSettings.Font.StyleExt = {00060000000000000004000000}
+        end
+      end
+      inherited btnNum1: TRectangle
+        Fill.Color = xFFEBEAEA
+        inherited lblNum1: TLabel
+          TextSettings.Font.StyleExt = {00060000000000000004000000}
+        end
+      end
+      inherited btnNum3: TRectangle
+        Fill.Color = xFFEBEAEA
+        inherited lblNum3: TLabel
+          TextSettings.Font.StyleExt = {00060000000000000004000000}
+        end
+      end
+      inherited btnNum2: TRectangle
+        Fill.Color = xFFEBEAEA
+        inherited lblNum2: TLabel
+          TextSettings.Font.StyleExt = {00060000000000000004000000}
+        end
+      end
+      inherited btnNum0: TRectangle
+        Fill.Color = xFFEBEAEA
+        inherited lblNum0: TLabel
+          TextSettings.Font.StyleExt = {00060000000000000004000000}
+        end
+      end
+      inherited btnDot: TRectangle
+        Fill.Color = xFFEBEAEA
+        inherited lblDot: TLabel
+          TextSettings.Font.StyleExt = {00060000000000000004000000}
+        end
+      end
+      inherited btnNum00: TRectangle
+        Fill.Color = xFFEBEAEA
+        inherited lblNum00: TLabel
+          TextSettings.Font.StyleExt = {00060000000000000004000000}
+        end
+      end
+      inherited btnResult: TRectangle
+        inherited lblBtnResult: TLabel
+          TextSettings.Font.StyleExt = {00060000000000000004000000}
+        end
+      end
+    end
+  end
+end
