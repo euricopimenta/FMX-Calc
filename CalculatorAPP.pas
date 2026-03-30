@@ -79,25 +79,33 @@ type
     procedure btnPlusClick(Sender: TObject);
     procedure btnResultClick(Sender: TObject);
     procedure FormCreate(Sender: TObject);
+    procedure btnNum00Click(Sender: TObject);
+    procedure btnNum3Click(Sender: TObject);
+    procedure btnNum4Click(Sender: TObject);
+    procedure btnNum5Click(Sender: TObject);
+    procedure btnNum6Click(Sender: TObject);
+    procedure btnNum7Click(Sender: TObject);
+    procedure btnNum8Click(Sender: TObject);
+    procedure btnNum9Click(Sender: TObject);
 
   private
     { Private declarations }
-    FStrNumberA : String;
-    FNumberA : Double;
+    FStrInput : String;
+    FInput : Double;
     FOperation : TOperation;
     FStrNumberB : String;
     FNumberB : Double;
-    FResult : Double;
+    FTotal : Double;
+    FCalc : TCalculator;
 
     Procedure addNumber (ANum : String);
     Procedure SetOperation (AOperator : TOperation);
-    Procedure SetResult;
-    Procedure GetResult;
+    Procedure Execute;
     Procedure Clear;
     Procedure UpdateDisplay;
 
   public
-    LCalc : TCalculator;
+
   end;
 
 var
@@ -106,27 +114,22 @@ var
 implementation
 
 {$R *.fmx}
-{$R *.Surface.fmx MSWINDOWS}
-{$R *.Windows.fmx MSWINDOWS}
 
 { TfrmCalculator }
 
+procedure TfrmCalculator.FormCreate(Sender: TObject);
+begin
+  FCalc := TCalculator.Create;
+  Clear;
+end;
+
 procedure TfrmCalculator.addNumber(ANum: String);
 begin
-  if FOperation = opNone then
-    begin
-      if FStrNumberA = '0' then
-        FStrNumberA := ANum
-      else
-        FStrNumberA := FStrNumberA + ANum;
-    end
+
+  if FStrInput = '0' then
+    FStrInput := ANum
   else
-    begin
-      if FStrNumberB = '0' then
-        FStrNumberB := ANum
-      else
-        FStrNumberB := FStrNumberB + ANum;
-    end;
+    FStrInput := FStrInput + ANum;
 
   UpdateDisplay;
 end;
@@ -136,13 +139,17 @@ begin
   Clear;
 end;
 
+procedure TfrmCalculator.btnNum00Click(Sender: TObject);
+begin
+  addNumber('00');
+end;
+
 procedure TfrmCalculator.btnNum0Click(Sender: TObject);
 begin
-  if FStrNumberA = '0' then
+  if FStrInput = '0' then
     Exit;
 
-  if FOperation = opNone then
-    addNumber('0');
+  addNumber('0');
 end;
 
 procedure TfrmCalculator.btnNum1Click(Sender: TObject);
@@ -155,6 +162,41 @@ begin
   addNumber('2');
 end;
 
+procedure TfrmCalculator.btnNum3Click(Sender: TObject);
+begin
+  addNumber('3');
+end;
+
+procedure TfrmCalculator.btnNum4Click(Sender: TObject);
+begin
+  addNumber('4');
+end;
+
+procedure TfrmCalculator.btnNum5Click(Sender: TObject);
+begin
+  addNumber('5');
+end;
+
+procedure TfrmCalculator.btnNum6Click(Sender: TObject);
+begin
+  addNumber('6');
+end;
+
+procedure TfrmCalculator.btnNum7Click(Sender: TObject);
+begin
+  addNumber('7');
+end;
+
+procedure TfrmCalculator.btnNum8Click(Sender: TObject);
+begin
+  addNumber('8');
+end;
+
+procedure TfrmCalculator.btnNum9Click(Sender: TObject);
+begin
+  addNumber('9');
+end;
+
 procedure TfrmCalculator.btnPlusClick(Sender: TObject);
 begin
   SetOperation(opSum);
@@ -162,65 +204,51 @@ end;
 
 procedure TfrmCalculator.btnResultClick(Sender: TObject);
 begin
-  GetResult;
-  //UpdateDisplay;
+  Execute;
 end;
 
 procedure TfrmCalculator.Clear;
 begin
-  FResult := 0;
-  FStrNumberA := '0';
-  FStrNumberB := '0';
+  FTotal := 0;
+  FStrInput := '0';
   FOperation := opNone;
   UpdateDisplay;
 end;
 
-procedure TfrmCalculator.FormCreate(Sender: TObject);
+procedure TfrmCalculator.Execute;
+var
+  LValue : Double;
 begin
-  LCalc := TCalculator.Create;
-  Clear;
-end;
-
-procedure TfrmCalculator.GetResult;
-begin
-  FNumberB := StrToFloat(FStrNumberB);
+  LValue := StrToFloat(FStrInput);
 
   case FOperation of
-    opNone: exit ;
-    opSum: LCalc.Sum(FNumberA,FNumberB);
+    opNone: FCalc.Total := LValue;
+    opSum: FCalc.Sum(LValue);
     opSubtract: ;
     opMultiply: ;
     opDivide: ;
   end;
-  FResult := LCalc.FResult;
-  lblDisplayResult.Text := FloatToStr(FResult);
+  FTotal := FCalc.Total;
+  lblDisplayResult.Text := FStrInput;
 
-  FOperation := opNone;
 end;
 
 procedure TfrmCalculator.SetOperation(AOperator: TOperation);
 begin
-  if (FOperation = opNone) and (FResult = 0) then
+  if (FOperation = opNone)  then
   begin
     FOperation := AOperator;
-    FNumberA := StrToFloat(FStrNumberA);
+    FTotal := StrToFloat(FStrInput);
+    FCalc.Total := FTotal;
+    FStrInput := '0';
   end;
-
-end;
-
-procedure TfrmCalculator.SetResult;
-begin
-  If FOperation = opNone
-    then exit;
 
 end;
 
 procedure TfrmCalculator.UpdateDisplay;
 begin
-  if FOperation = opNone then
-    lblCounting.Text := FStrNumberA
-  else
-    lblCounting.Text := FStrNumberB;
+  lblCounting.Text := FStrInput;
+  lblDisplayResult.Text := FloatToStr(FTotal);
 
 end;
 

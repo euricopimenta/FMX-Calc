@@ -1,12 +1,14 @@
 object frmCalculator: TfrmCalculator
   Left = 0
   Top = 0
+  BorderStyle = Single
   Caption = 'Calculator'
   ClientHeight = 466
   ClientWidth = 296
   FormFactor.Width = 320
   FormFactor.Height = 480
   FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
   DesignerMasterStyle = 0
   object pnlMain: TPanel
     Align = Client
@@ -244,7 +246,7 @@ object frmCalculator: TfrmCalculator
         end
       end
       object btnNum7: TRectangle
-        Fill.Color = claLightgray
+        Fill.Color = xFFEBEAEA
         Padding.Left = 4.000000000000000000
         Padding.Top = 4.000000000000000000
         Padding.Right = 4.000000000000000000
@@ -261,6 +263,7 @@ object frmCalculator: TfrmCalculator
         Stroke.Kind = None
         XRadius = 4.000000000000000000
         YRadius = 4.000000000000000000
+        OnClick = btnNum7Click
         object lblNum7: TLabel
           Align = Client
           StyledSettings = [Family]
@@ -283,7 +286,7 @@ object frmCalculator: TfrmCalculator
         end
       end
       object btnNum9: TRectangle
-        Fill.Color = claLightgray
+        Fill.Color = xFFEBEAEA
         Padding.Left = 4.000000000000000000
         Padding.Top = 4.000000000000000000
         Padding.Right = 4.000000000000000000
@@ -300,6 +303,7 @@ object frmCalculator: TfrmCalculator
         Stroke.Kind = None
         XRadius = 4.000000000000000000
         YRadius = 4.000000000000000000
+        OnClick = btnNum9Click
         object lblNum9: TLabel
           Align = Client
           StyledSettings = [Family]
@@ -322,7 +326,7 @@ object frmCalculator: TfrmCalculator
         end
       end
       object btnNum8: TRectangle
-        Fill.Color = claLightgray
+        Fill.Color = xFFEBEAEA
         Padding.Left = 4.000000000000000000
         Padding.Top = 4.000000000000000000
         Padding.Right = 4.000000000000000000
@@ -339,6 +343,7 @@ object frmCalculator: TfrmCalculator
         Stroke.Kind = None
         XRadius = 4.000000000000000000
         YRadius = 4.000000000000000000
+        OnClick = btnNum8Click
         object lblNum8: TLabel
           Align = Client
           StyledSettings = [Family]
@@ -400,7 +405,7 @@ object frmCalculator: TfrmCalculator
         end
       end
       object btnNum4: TRectangle
-        Fill.Color = claLightgray
+        Fill.Color = xFFEBEAEA
         Padding.Left = 4.000000000000000000
         Padding.Top = 4.000000000000000000
         Padding.Right = 4.000000000000000000
@@ -417,6 +422,7 @@ object frmCalculator: TfrmCalculator
         Stroke.Kind = None
         XRadius = 4.000000000000000000
         YRadius = 4.000000000000000000
+        OnClick = btnNum4Click
         object lblNum4: TLabel
           Align = Client
           StyledSettings = [Family]
@@ -439,7 +445,7 @@ object frmCalculator: TfrmCalculator
         end
       end
       object btnNum6: TRectangle
-        Fill.Color = claLightgray
+        Fill.Color = xFFEBEAEA
         Padding.Left = 4.000000000000000000
         Padding.Top = 4.000000000000000000
         Padding.Right = 4.000000000000000000
@@ -456,6 +462,7 @@ object frmCalculator: TfrmCalculator
         Stroke.Kind = None
         XRadius = 4.000000000000000000
         YRadius = 4.000000000000000000
+        OnClick = btnNum6Click
         object lblNum6: TLabel
           Align = Client
           StyledSettings = [Family]
@@ -478,7 +485,7 @@ object frmCalculator: TfrmCalculator
         end
       end
       object btnNum5: TRectangle
-        Fill.Color = claLightgray
+        Fill.Color = xFFEBEAEA
         Padding.Left = 4.000000000000000000
         Padding.Top = 4.000000000000000000
         Padding.Right = 4.000000000000000000
@@ -495,6 +502,7 @@ object frmCalculator: TfrmCalculator
         Stroke.Kind = None
         XRadius = 4.000000000000000000
         YRadius = 4.000000000000000000
+        OnClick = btnNum5Click
         object lblNum5: TLabel
           Align = Client
           StyledSettings = [Family]
@@ -557,7 +565,7 @@ object frmCalculator: TfrmCalculator
         end
       end
       object btnNum1: TRectangle
-        Fill.Color = claLightgray
+        Fill.Color = xFFEBEAEA
         Padding.Left = 4.000000000000000000
         Padding.Top = 4.000000000000000000
         Padding.Right = 4.000000000000000000
@@ -597,7 +605,7 @@ object frmCalculator: TfrmCalculator
         end
       end
       object btnNum3: TRectangle
-        Fill.Color = claLightgray
+        Fill.Color = xFFEBEAEA
         Padding.Left = 4.000000000000000000
         Padding.Top = 4.000000000000000000
         Padding.Right = 4.000000000000000000
@@ -614,6 +622,7 @@ object frmCalculator: TfrmCalculator
         Stroke.Kind = None
         XRadius = 4.000000000000000000
         YRadius = 4.000000000000000000
+        OnClick = btnNum3Click
         object lblNum3: TLabel
           Align = Client
           StyledSettings = [Family]
@@ -636,7 +645,7 @@ object frmCalculator: TfrmCalculator
         end
       end
       object btnNum2: TRectangle
-        Fill.Color = claLightgray
+        Fill.Color = xFFEBEAEA
         Padding.Left = 4.000000000000000000
         Padding.Top = 4.000000000000000000
         Padding.Right = 4.000000000000000000
@@ -676,7 +685,7 @@ object frmCalculator: TfrmCalculator
         end
       end
       object btnNum0: TRectangle
-        Fill.Color = claLightgray
+        Fill.Color = xFFEBEAEA
         Padding.Left = 4.000000000000000000
         Padding.Top = 4.000000000000000000
         Padding.Right = 4.000000000000000000
@@ -716,7 +725,7 @@ object frmCalculator: TfrmCalculator
         end
       end
       object btnDot: TRectangle
-        Fill.Color = claLightgray
+        Fill.Color = xFFEBEAEA
         Padding.Left = 4.000000000000000000
         Padding.Top = 4.000000000000000000
         Padding.Right = 4.000000000000000000
@@ -755,7 +764,7 @@ object frmCalculator: TfrmCalculator
         end
       end
       object btnNum00: TRectangle
-        Fill.Color = claLightgray
+        Fill.Color = xFFEBEAEA
         Padding.Left = 4.000000000000000000
         Padding.Top = 4.000000000000000000
         Padding.Right = 4.000000000000000000
@@ -772,6 +781,7 @@ object frmCalculator: TfrmCalculator
         Stroke.Kind = None
         XRadius = 4.000000000000000000
         YRadius = 4.000000000000000000
+        OnClick = btnNum00Click
         object lblNum00: TLabel
           Align = Client
           StyledSettings = [Family]
