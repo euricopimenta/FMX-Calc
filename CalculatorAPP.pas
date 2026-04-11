@@ -87,6 +87,9 @@ type
     procedure btnNum7Click(Sender: TObject);
     procedure btnNum8Click(Sender: TObject);
     procedure btnNum9Click(Sender: TObject);
+    procedure btnMinusClick(Sender: TObject);
+    procedure btnMultiplyClick(Sender: TObject);
+    procedure btnDivisionClick(Sender: TObject);
 
   private
     { Private declarations }
@@ -137,6 +140,31 @@ end;
 procedure TfrmCalculator.btnClearClick(Sender: TObject);
 begin
   Clear;
+end;
+
+procedure TfrmCalculator.btnDivisionClick(Sender: TObject);
+begin
+  SetOperation(opDivide);
+end;
+
+procedure TfrmCalculator.btnMinusClick(Sender: TObject);
+begin
+  SetOperation(opSubtract);
+end;
+
+procedure TfrmCalculator.btnMultiplyClick(Sender: TObject);
+begin
+  SetOperation(opMultiply);
+end;
+
+procedure TfrmCalculator.btnPlusClick(Sender: TObject);
+begin
+  SetOperation(opSum);
+end;
+
+procedure TfrmCalculator.btnResultClick(Sender: TObject);
+begin
+  Execute;
 end;
 
 procedure TfrmCalculator.btnNum00Click(Sender: TObject);
@@ -197,16 +225,6 @@ begin
   addNumber('9');
 end;
 
-procedure TfrmCalculator.btnPlusClick(Sender: TObject);
-begin
-  SetOperation(opSum);
-end;
-
-procedure TfrmCalculator.btnResultClick(Sender: TObject);
-begin
-  Execute;
-end;
-
 procedure TfrmCalculator.Clear;
 begin
   FTotal := 0;
@@ -217,31 +235,37 @@ end;
 
 procedure TfrmCalculator.Execute;
 var
-  LValue : Double;
+  LInput : Double;
 begin
-  LValue := StrToFloat(FStrInput);
+  LInput := StrToFloat(FStrInput);
 
   case FOperation of
-    opNone: FCalc.Total := LValue;
-    opSum: FCalc.Sum(LValue);
-    opSubtract: ;
-    opMultiply: ;
-    opDivide: ;
+    opNone: FCalc.Total := LInput;
+    opSum: FCalc.Sum(LInput);
+    opSubtract: FCalc.Subtract(LInput);
+    opMultiply: FCalc.Multiply(LInput);
+    opDivide: FCalc.Divide(LInput);
   end;
   FTotal := FCalc.Total;
-  lblDisplayResult.Text := FStrInput;
+  UpdateDisplay;
 
 end;
 
 procedure TfrmCalculator.SetOperation(AOperator: TOperation);
 begin
   if (FOperation = opNone)  then
-  begin
-    FOperation := AOperator;
-    FTotal := StrToFloat(FStrInput);
-    FCalc.Total := FTotal;
-    FStrInput := '0';
-  end;
+    begin
+      FOperation := AOperator;
+      FTotal := StrToFloat(FStrInput);
+      FCalc.Total := FTotal;
+      FStrInput := '0';
+    end
+  else
+    begin
+      Execute;
+      FStrInput := '0';
+      UpdateDisplay;
+    end;
 
 end;
 

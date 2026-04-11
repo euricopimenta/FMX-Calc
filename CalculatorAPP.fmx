@@ -3,7 +3,7 @@ object frmCalculator: TfrmCalculator
   Top = 0
   BorderStyle = Single
   Caption = 'Calculator'
-  ClientHeight = 466
+  ClientHeight = 464
   ClientWidth = 296
   FormFactor.Width = 320
   FormFactor.Height = 480
@@ -13,7 +13,7 @@ object frmCalculator: TfrmCalculator
   object pnlMain: TPanel
     Align = Client
     Size.Width = 296.000000000000000000
-    Size.Height = 466.000000000000000000
+    Size.Height = 464.000000000000000000
     Size.PlatformDefault = False
     TabOrder = 0
     object rectDisplay: TRectangle
@@ -146,6 +146,7 @@ object frmCalculator: TfrmCalculator
         Stroke.Kind = None
         XRadius = 4.000000000000000000
         YRadius = 4.000000000000000000
+        OnClick = btnDivisionClick
         object lblDivision: TLabel
           Align = Client
           StyledSettings = [Family]
@@ -224,6 +225,7 @@ object frmCalculator: TfrmCalculator
         Stroke.Kind = None
         XRadius = 4.000000000000000000
         YRadius = 4.000000000000000000
+        OnClick = btnMultiplyClick
         object lblMultiply: TLabel
           Align = Client
           StyledSettings = [Family]
@@ -383,6 +385,7 @@ object frmCalculator: TfrmCalculator
         Stroke.Kind = None
         XRadius = 4.000000000000000000
         YRadius = 4.000000000000000000
+        OnClick = btnMinusClick
         object lblMinus: TLabel
           Align = Client
           StyledSettings = [Family]
